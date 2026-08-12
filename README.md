@@ -1,0 +1,65 @@
+# Job Search Pipeline
+
+A reusable Codex workflow for running a job search from first setup through applications and referral outreach.
+
+See [HOW_TO_USE.md](HOW_TO_USE.md) for installation, first-run setup, daily commands, data files, and approval behavior.
+
+## What it does
+
+- Creates a deterministic private JSON candidate profile with setup status, resume facts, standing application answers, job preferences, approval rules, and extensible custom fields.
+- Keeps raw resume and job-description files alongside a structured, provenance-aware fact bank for safe resume tailoring.
+- Maintains a canonical tracker with live-role evidence, application state, resume/answer versions, employer responses, and referral status.
+- Runs a daily three-part loop: source live roles, prepare applications, and pursue credible referrals.
+- Requires the exact official application page and active form before calling a role validated.
+- Requires explicit approval before submitting an application, requesting a connection, or sending a message.
+- Flags application instructions aimed at AI systems or hidden-phrase tests instead of following them.
+
+## Privacy
+
+The plugin contains only blank templates and general workflow instructions. Each user's resume, identity, answers, tracker, contacts, and conversations stay in that user's chosen local workspace.
+
+## First use
+
+Ask Codex:
+
+> Set up my job-search pipeline in this folder.
+
+The setup flow creates `candidate-profile.json`, validates required sections, and creates the tracker and working folders. If the profile is incomplete, every later run automatically returns to setup. It does not transmit or submit anything.
+
+Users can drop PDFs, DOCX files, or text resumes into `resume-sources/` and job descriptions into `job-sources/`. Verified claims and reusable bullet variants live in `data/resume-facts.json`; role-specific facts and tailoring choices live under `jobs/<job-id>/`.
+
+## Workspace layout
+
+```text
+candidate-profile.json
+job-search-config.json
+data/resume-facts.json
+resume-sources/
+job-sources/
+jobs/<job-id>/job.json
+jobs/<job-id>/resume-tailoring-plan.json
+applications/
+resumes/tailored/
+referrals/
+daily/
+schemas/
+job-search-tracker.csv
+```
+
+The plugin includes only blank examples and schemas. Generated candidate workspaces should never be committed to this repository.
+
+## Daily use
+
+Ask Codex:
+
+> Run today's job-search pipeline.
+
+The daily loop:
+
+1. Finds and live-validates a small batch of strong roles.
+2. Prepares tailored resumes and exact application answers for review.
+3. Researches credible referral paths and drafts opinion-first outreach.
+
+All external application submissions and outreach remain approval-gated.
+
+Whenever the skill starts, it briefly restates the three operating buckets—find, prepare/apply, and referrals—so the user can immediately see what it covers and what will happen next.

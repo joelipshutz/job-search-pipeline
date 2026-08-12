@@ -1,0 +1,20 @@
+{
+  "$schema": "../../schemas/resume-tailoring-plan.schema.json",
+  "schema_version": "1.0.0",
+  "job_id": "replace-with-stable-job-id",
+  "resume_fact_bank_path": "../../data/resume-facts.json",
+  "created_at": null,
+  "selected_bullets": [],
+  "excluded_bullets": [],
+  "unsupported_claims": [],
+  "output": {
+    "source_document": null,
+    "pdf_path": null,
+    "page_count": null
+  },
+  "approval": {
+    "status": "draft",
+    "approved_at": null
+  },
+  "custom_fields": {}
+}

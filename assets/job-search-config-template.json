@@ -1,0 +1,15 @@
+{
+  "$schema": "./schemas/job-search-config.schema.json",
+  "schema_version": "1.0.0",
+  "candidate_profile_path": "candidate-profile.json",
+  "resume_fact_bank_path": "data/resume-facts.json",
+  "tracker_path": "job-search-tracker.csv",
+  "resume_source_directory": "resume-sources",
+  "job_source_directory": "job-sources",
+  "jobs_directory": "jobs",
+  "applications_directory": "applications",
+  "tailored_resume_directory": "resumes/tailored",
+  "referrals_directory": "referrals",
+  "daily_directory": "daily",
+  "custom_fields": {}
+}

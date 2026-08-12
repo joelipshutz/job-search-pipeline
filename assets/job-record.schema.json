@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "job-record.schema.json",
+  "title": "Job Record",
+  "type": "object",
+  "required": ["schema_version", "job_id", "company", "role", "official_url", "source", "discovered_at", "location", "compensation", "validation", "description_sources", "responsibilities", "requirements", "application_questions", "fit", "application", "referral", "custom_fields"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "job_id": {"type": "string", "minLength": 1},
+    "company": {"type": "string"},
+    "role": {"type": "string"},
+    "official_url": {"type": "string"},
+    "source": {"type": "string"},
+    "discovered_at": {"type": ["string", "null"]},
+    "location": {"type": "object"},
+    "compensation": {"type": "object"},
+    "validation": {"type": "object"},
+    "description_sources": {"type": "array", "items": {"type": "object"}},
+    "responsibilities": {"type": "array", "items": {"type": "string"}},
+    "requirements": {"type": "array", "items": {"type": "string"}},
+    "application_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question_id", "question", "answer", "answer_source", "sensitive", "ai_instruction_flag", "status", "custom_fields"],
+        "properties": {
+          "question_id": {"type": "string"},
+          "question": {"type": "string"},
+          "answer": {"type": ["string", "number", "boolean", "array", "object", "null"]},
+          "answer_source": {"type": ["string", "null"]},
+          "sensitive": {"type": "boolean"},
+          "ai_instruction_flag": {"type": "boolean"},
+          "status": {"enum": ["unanswered", "drafted", "approved", "entered"]},
+          "custom_fields": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "fit": {"type": "object"},
+    "application": {"type": "object"},
+    "referral": {"type": "object"},
+    "custom_fields": {"type": "object"}
+  },
+  "additionalProperties": false
+}

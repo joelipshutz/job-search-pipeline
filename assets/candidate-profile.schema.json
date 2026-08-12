@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "candidate-profile.schema.json",
+  "title": "Job Search Candidate Profile",
+  "type": "object",
+  "required": ["schema_version", "profile_id", "setup", "identity", "links", "resume", "standing_answers", "job_search", "approval_policy", "referrals", "custom_fields"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "profile_id": {"type": "string", "minLength": 1},
+    "setup": {
+      "type": "object",
+      "required": ["status", "required_sections", "completed_sections", "completed_at", "last_reviewed_at"],
+      "properties": {
+        "status": {"enum": ["incomplete", "complete"]},
+        "required_sections": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "completed_sections": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "completed_at": {"type": ["string", "null"]},
+        "last_reviewed_at": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "required": ["legal_name", "preferred_name", "canonical_email", "blocked_emails", "phone", "location", "pronouns", "custom_fields"],
+      "properties": {
+        "legal_name": {"type": "string"},
+        "preferred_name": {"type": "string"},
+        "canonical_email": {"type": "string"},
+        "blocked_emails": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "phone": {"type": "string"},
+        "location": {
+          "type": "object",
+          "required": ["city", "region", "country"],
+          "properties": {
+            "city": {"type": "string"},
+            "region": {"type": "string"},
+            "country": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "pronouns": {
+          "type": "object",
+          "required": ["value", "application_default"],
+          "properties": {
+            "value": {"type": ["string", "null"]},
+            "application_default": {"enum": ["auto_use", "ask", "decline", "leave_blank"]}
+          },
+          "additionalProperties": false
+        },
+        "custom_fields": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "url", "include_on_resume", "confirmed_at"],
+        "properties": {
+          "type": {"type": "string"},
+          "url": {"type": "string"},
+          "include_on_resume": {"type": "boolean"},
+          "confirmed_at": {"type": ["string", "null"]},
+          "custom_fields": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "resume": {
+      "type": "object",
+      "required": ["source_directory", "sources", "canonical_source_id", "editable_source_id", "fact_bank_path", "default_format", "claims_requiring_confirmation", "custom_fields"],
+      "properties": {
+        "source_directory": {"type": "string"},
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source_id", "path", "kind", "label", "canonical", "allowed_for_facts"],
+            "properties": {
+              "source_id": {"type": "string", "minLength": 1},
+              "path": {"type": "string", "minLength": 1},
+              "kind": {"enum": ["pdf", "docx", "txt", "markdown", "portfolio", "manual", "other"]},
+              "label": {"type": "string"},
+              "canonical": {"type": "boolean"},
+              "allowed_for_facts": {"type": "boolean"},
+              "custom_fields": {"type": "object"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "canonical_source_id": {"type": ["string", "null"]},
+        "editable_source_id": {"type": ["string", "null"]},
+        "fact_bank_path": {"type": "string", "minLength": 1},
+        "default_format": {
+          "type": "object",
+          "required": ["max_pages", "file_type", "include_link_types"],
+          "properties": {
+            "max_pages": {"type": "integer", "minimum": 1},
+            "file_type": {"enum": ["pdf", "docx", "both"]},
+            "include_link_types": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+          },
+          "additionalProperties": false
+        },
+        "claims_requiring_confirmation": {"type": "array", "items": {"type": "string"}},
+        "custom_fields": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "standing_answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["answer_id", "question_patterns", "scope", "answer", "answer_type", "sensitivity", "source", "confirmed_at", "handling", "custom_fields"],
+        "properties": {
+          "answer_id": {"type": "string", "minLength": 1},
+          "question_patterns": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "scope": {"type": "object"},
+          "answer": {"type": ["string", "number", "boolean", "array", "object", "null"]},
+          "answer_type": {"enum": ["boolean", "string", "number", "choice", "multi_choice", "decline", "blank"]},
+          "sensitivity": {"type": "string"},
+          "source": {"enum": ["user_confirmed", "resume", "documented_policy", "unknown"]},
+          "confirmed_at": {"type": ["string", "null"]},
+          "handling": {"enum": ["auto_use", "ask", "decline", "leave_blank"]},
+          "custom_fields": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "job_search": {
+      "type": "object",
+      "required": ["target_titles", "target_levels", "preferred_domains", "strengths_to_foreground", "positioning_to_avoid", "preferred_company_stages", "preferred_locations", "work_modes", "compensation", "exclusions", "scoring_weights", "operating_volume", "custom_fields"],
+      "properties": {
+        "target_titles": {"type": "array", "items": {"type": "string"}},
+        "target_levels": {"type": "array", "items": {"type": "string"}},
+        "preferred_domains": {"type": "array", "items": {"type": "string"}},
+        "strengths_to_foreground": {"type": "array", "items": {"type": "string"}},
+        "positioning_to_avoid": {"type": "array", "items": {"type": "string"}},
+        "preferred_company_stages": {"type": "array", "items": {"type": "string"}},
+        "preferred_locations": {"type": "array", "items": {"type": "string"}},
+        "work_modes": {"type": "array", "items": {"enum": ["remote", "hybrid", "onsite", "flexible"]}, "uniqueItems": true},
+        "compensation": {
+          "type": "object",
+          "required": ["currency", "floor", "target", "handling"],
+          "properties": {
+            "currency": {"type": ["string", "null"]},
+            "floor": {"type": ["number", "null"]},
+            "target": {"type": ["number", "null"]},
+            "handling": {"enum": ["auto_use", "ask", "decline", "leave_blank"]}
+          },
+          "additionalProperties": false
+        },
+        "exclusions": {"type": "array", "items": {"type": "string"}},
+        "scoring_weights": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "minimum": 0, "maximum": 100}},
+        "operating_volume": {
+          "type": "object",
+          "required": ["source_per_day", "prepare_per_day"],
+          "properties": {
+            "source_per_day": {"type": "integer", "minimum": 0},
+            "prepare_per_day": {"type": "integer", "minimum": 0}
+          },
+          "additionalProperties": false
+        },
+        "custom_fields": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "approval_policy": {
+      "type": "object",
+      "required": ["browser_filling", "substantive_answer_entry", "application_submission", "external_messages", "sensitive_fields", "ai_directed_instructions", "custom_fields"],
+      "properties": {
+        "browser_filling": {"type": "string"},
+        "substantive_answer_entry": {"type": "string"},
+        "application_submission": {"type": "string"},
+        "external_messages": {"type": "string"},
+        "sensitive_fields": {"type": "string"},
+        "ai_directed_instructions": {"type": "string"},
+        "custom_fields": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "referrals": {
+      "type": "object",
+      "required": ["affiliations", "successful_outreach_sources", "default_method", "custom_fields"],
+      "properties": {
+        "affiliations": {"type": "array", "items": {"type": "object"}},
+        "successful_outreach_sources": {"type": "array", "items": {"type": "object"}},
+        "default_method": {"type": "string"},
+        "custom_fields": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "custom_fields": {"type": "object"}
+  },
+  "additionalProperties": false
+}

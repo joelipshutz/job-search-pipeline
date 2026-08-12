@@ -1,0 +1,13 @@
+{
+  "$schema": "../schemas/resume-facts.schema.json",
+  "schema_version": "1.0.0",
+  "candidate_profile_id": "candidate",
+  "last_reviewed_at": null,
+  "sources": [],
+  "positions": [],
+  "bullets": [],
+  "education": [],
+  "skills": [],
+  "custom_facts": [],
+  "custom_fields": {}
+}

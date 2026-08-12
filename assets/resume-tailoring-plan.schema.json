@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "resume-tailoring-plan.schema.json",
+  "title": "Resume Tailoring Plan",
+  "type": "object",
+  "required": ["schema_version", "job_id", "resume_fact_bank_path", "created_at", "selected_bullets", "excluded_bullets", "unsupported_claims", "output", "approval", "custom_fields"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "job_id": {"type": "string"},
+    "resume_fact_bank_path": {"type": "string"},
+    "created_at": {"type": ["string", "null"]},
+    "selected_bullets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["bullet_id", "variant_id", "rendered_text", "source_refs", "reason", "custom_fields"],
+        "properties": {
+          "bullet_id": {"type": "string"},
+          "variant_id": {"type": ["string", "null"]},
+          "rendered_text": {"type": "string"},
+          "source_refs": {"type": "array", "items": {"type": "object"}, "minItems": 1},
+          "reason": {"type": "string"},
+          "custom_fields": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "excluded_bullets": {"type": "array", "items": {"type": "object"}},
+    "unsupported_claims": {"type": "array", "items": {"type": "object"}},
+    "output": {"type": "object"},
+    "approval": {"type": "object"},
+    "custom_fields": {"type": "object"}
+  },
+  "additionalProperties": false
+}

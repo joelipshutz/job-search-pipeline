@@ -1,0 +1,97 @@
+{
+  "$schema": "./schemas/candidate-profile.schema.json",
+  "schema_version": "1.0.0",
+  "profile_id": "candidate",
+  "setup": {
+    "status": "incomplete",
+    "required_sections": [
+      "identity",
+      "resume",
+      "standing_answers",
+      "job_search",
+      "approval_policy"
+    ],
+    "completed_sections": [],
+    "completed_at": null,
+    "last_reviewed_at": null
+  },
+  "identity": {
+    "legal_name": "",
+    "preferred_name": "",
+    "canonical_email": "",
+    "blocked_emails": [],
+    "phone": "",
+    "location": {
+      "city": "",
+      "region": "",
+      "country": ""
+    },
+    "pronouns": {
+      "value": null,
+      "application_default": "ask"
+    },
+    "custom_fields": {}
+  },
+  "links": [],
+  "resume": {
+    "source_directory": "resume-sources",
+    "sources": [],
+    "canonical_source_id": null,
+    "editable_source_id": null,
+    "fact_bank_path": "data/resume-facts.json",
+    "default_format": {
+      "max_pages": 1,
+      "file_type": "pdf",
+      "include_link_types": []
+    },
+    "claims_requiring_confirmation": [],
+    "custom_fields": {}
+  },
+  "standing_answers": [],
+  "job_search": {
+    "target_titles": [],
+    "target_levels": [],
+    "preferred_domains": [],
+    "strengths_to_foreground": [],
+    "positioning_to_avoid": [],
+    "preferred_company_stages": [],
+    "preferred_locations": [],
+    "work_modes": [],
+    "compensation": {
+      "currency": null,
+      "floor": null,
+      "target": null,
+      "handling": "ask"
+    },
+    "exclusions": [],
+    "scoring_weights": {
+      "role_domain_match": 25,
+      "demonstrated_strengths": 25,
+      "seniority_scope": 15,
+      "location_work_mode": 15,
+      "compensation": 10,
+      "company_product_interest": 10
+    },
+    "operating_volume": {
+      "source_per_day": 5,
+      "prepare_per_day": 2
+    },
+    "custom_fields": {}
+  },
+  "approval_policy": {
+    "browser_filling": "only_when_requested",
+    "substantive_answer_entry": "after_package_review",
+    "application_submission": "explicit_per_role_or_batch",
+    "external_messages": "explicit_per_message_or_batch",
+    "sensitive_fields": "confirmed_values_only",
+    "ai_directed_instructions": "quote_and_stop",
+    "custom_fields": {}
+  },
+  "referrals": {
+    "affiliations": [],
+    "successful_outreach_sources": [],
+    "default_method": "opinion_first",
+    "custom_fields": {}
+  },
+  "custom_fields": {}
+}

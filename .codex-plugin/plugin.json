@@ -1,0 +1,25 @@
+{
+  "name": "job-search-pipeline",
+  "version": "0.2.0+codex.20260812012157",
+  "description": "Set up and operate a rigorous job-search pipeline for sourcing, tailored applications, tracking, and referral outreach.",
+  "author": {
+    "name": "Joe Lipshutz"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Job Search Pipeline",
+    "shortDescription": "Source, apply, track, and pursue referrals.",
+    "longDescription": "A reusable job-search operating system with first-run setup, live role validation, tailored application preparation, approval gates, referral outreach, and a daily pipeline review.",
+    "developerName": "Joe Lipshutz",
+    "category": "Productivity",
+    "capabilities": [
+      "job sourcing",
+      "candidate setup validation",
+      "structured resume evidence",
+      "application preparation",
+      "referral outreach",
+      "pipeline tracking"
+    ],
+    "defaultPrompt": "Set up or run my job-search pipeline."
+  }
+}

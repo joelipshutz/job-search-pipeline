@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/job-record.schema.json",
+  "schema_version": "1.0.0",
+  "job_id": "replace-with-stable-job-id",
+  "company": "",
+  "role": "",
+  "official_url": "",
+  "source": "",
+  "discovered_at": null,
+  "location": {
+    "display": "",
+    "work_mode": "unknown",
+    "country": null
+  },
+  "compensation": {
+    "display": null,
+    "currency": null,
+    "minimum": null,
+    "maximum": null
+  },
+  "validation": {
+    "status": "unverified",
+    "checked_at": null,
+    "evidence": "",
+    "active_application_surface": false
+  },
+  "description_sources": [],
+  "responsibilities": [],
+  "requirements": [],
+  "application_questions": [],
+  "fit": {
+    "score": null,
+    "rationale": [],
+    "gaps": []
+  },
+  "application": {
+    "status": "Found — unverified",
+    "resume_version": null,
+    "answers_file": null,
+    "applied_at": null,
+    "confirmation": null
+  },
+  "referral": {
+    "status": "Not started",
+    "contacts": [],
+    "last_action_at": null,
+    "result": null
+  },
+  "custom_fields": {}
+}

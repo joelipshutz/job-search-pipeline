@@ -1,0 +1,87 @@
+# How to use Job Search Pipeline
+
+Job Search Pipeline turns a job hunt into three repeatable buckets:
+
+1. **Find** current roles and verify each one on the exact employer or ATS page.
+2. **Prepare and apply** with evidence-backed resume tailoring and a complete review of application questions.
+3. **Referrals** through credible relationships and approval-gated outreach.
+
+The skill summarizes these three buckets every time it starts.
+
+## Install or open the plugin
+
+Clone or download this repository into a local plugin folder, then add it through Codex's plugin interface. The repository contains workflow logic and blank templates only; keep the generated candidate workspace elsewhere.
+
+## First-time setup
+
+Ask:
+
+> Set up my job-search pipeline in this folder.
+
+The initializer creates a private workspace with:
+
+- a deterministic `candidate-profile.json`;
+- a structured resume fact bank;
+- folders for raw resume and job-description sources;
+- one JSON record per job and tailoring plan;
+- an application tracker, review records, referrals, tailored resumes, and daily summaries;
+- local JSON Schemas for the core data files.
+
+The profile checker runs at the beginning of every workflow. If a required section is missing, the skill returns to setup and asks only for the missing information. Optional or sensitive values may be recorded with `ask`, `decline`, or `leave_blank` handling instead of being disclosed.
+
+## Add resume and career information
+
+Put untouched PDF, DOCX, TXT, or Markdown resumes in `resume-sources/`. A candidate without a resume can provide a manual career history instead.
+
+Verified employers, titles, dates, accomplishments, metrics, and reusable bullet variants live in `data/resume-facts.json`. Each fact has source references, verification state, and an `approved_for_use` flag. Historical or uncertain claims remain unavailable for tailoring until the candidate confirms them.
+
+## Add job information
+
+The skill can find jobs, or the user can place job descriptions, PDFs, screenshots, and notes in `job-sources/`. Each role receives a stable folder:
+
+```text
+jobs/<job-id>/job.json
+jobs/<job-id>/resume-tailoring-plan.json
+```
+
+Search results are discovery evidence only. A role becomes validated only after the live exact employer page shows the role and an active application surface.
+
+## Run the daily workflow
+
+Ask:
+
+> Run today's job-search pipeline.
+
+Or ask for one bucket:
+
+> Find five strong remote roles and live-validate them.
+
+> Prepare the top two applications, but do not submit.
+
+> Research referral paths for my submitted roles and draft the messages.
+
+The tracker is updated throughout the run, including employer responses and referral status.
+
+## Review and approvals
+
+The default workflow requires explicit approval before:
+
+- submitting an application;
+- sending a LinkedIn connection request or message;
+- sending recruiter, employee, or referral outreach.
+
+The skill prepares substantive answers offline and shows the full package before entering them externally. If a job page includes an instruction aimed at AI systems, a hidden phrase, or an AI-detection test, the skill quotes it, flags its location, and stops on that field.
+
+## Extend the data model
+
+Core JSON objects include `custom_fields`. Add candidate-specific or organization-specific data there without changing or deleting the stable core keys. Append new links, standing answers, affiliations, sources, resume facts, application questions, or job records as the search evolves.
+
+## Check setup manually
+
+Run:
+
+```bash
+python3 scripts/check_candidate_profile.py /path/to/job-search-workspace
+```
+
+The command prints JSON. `complete: true` means the required setup is ready. `setup_required: true` lists exactly what still needs to be captured.
