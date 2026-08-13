@@ -8,6 +8,8 @@ Job Search Pipeline turns a job hunt into three repeatable buckets:
 
 The skill summarizes these three buckets every time it starts.
 
+It also opens a lightweight local dashboard showing application status, referral state, evidence, and next actions. The dashboard is read-only and reflects source-file changes after refresh without creating a second tracker.
+
 ## Install or open the plugin
 
 Clone or download this repository into a local plugin folder, then add it through Codex's plugin interface. The repository contains workflow logic and blank templates only; keep the generated candidate workspace elsewhere.
@@ -61,6 +63,16 @@ Or ask for one bucket:
 > Research referral paths for my submitted roles and draft the messages.
 
 The tracker is updated throughout the run, including employer responses and referral status.
+
+## Open the dashboard manually
+
+The dashboard normally opens automatically whenever the skill runs. To launch or reopen it yourself:
+
+```bash
+python3 scripts/job_search_dashboard.py /path/to/job-search-workspace --open
+```
+
+It reads the tracker configured by `job-search-config.json` and merges matching structured records from `jobs/*/job.json`. It binds only to the local machine (`127.0.0.1`), has no third-party runtime dependencies, and does not write to the workspace.
 
 ## Review and approvals
 

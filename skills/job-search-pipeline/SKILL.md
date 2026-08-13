@@ -17,6 +17,16 @@ Whenever this skill is invoked, begin with a short user-facing summary of its th
 
 Then state whether the profile is ready or setup is required, and which bucket(s) the current request will advance. Keep this summary compact; do not turn it into a long preamble.
 
+## Open the local dashboard on every run
+
+After identifying the workspace, launch its read-only pipeline dashboard:
+
+```bash
+python3 <plugin-root>/scripts/job_search_dashboard.py <workspace-path> --open
+```
+
+The launcher binds only to `127.0.0.1`, reuses an existing dashboard for the same workspace, and prints the local URL. It reads the tracker declared in `job-search-config.json` plus `jobs/*/job.json`; it never edits either source. Treat launch failure as non-blocking: continue the requested workflow and briefly report the error instead of retrying repeatedly.
+
 ## Start every run with the profile check
 
 Run this before sourcing, tailoring, filling, tracking, or outreach:

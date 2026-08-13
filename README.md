@@ -9,6 +9,7 @@ See [HOW_TO_USE.md](HOW_TO_USE.md) for installation, first-run setup, daily comm
 - Creates a deterministic private JSON candidate profile with setup status, resume facts, standing application answers, job preferences, approval rules, and extensible custom fields.
 - Keeps raw resume and job-description files alongside a structured, provenance-aware fact bank for safe resume tailoring.
 - Maintains a canonical tracker with live-role evidence, application state, resume/answer versions, employer responses, and referral status.
+- Opens a lightweight read-only local dashboard with searchable status, referral, evidence, and next-action views.
 - Runs a daily three-part loop: source live roles, prepare applications, and pursue credible referrals.
 - Requires the exact official application page and active form before calling a role validated.
 - Requires explicit approval before submitting an application, requesting a connection, or sending a message.
@@ -63,3 +64,13 @@ The daily loop:
 All external application submissions and outreach remain approval-gated.
 
 Whenever the skill starts, it briefly restates the three operating buckets—find, prepare/apply, and referrals—so the user can immediately see what it covers and what will happen next.
+
+## Local dashboard
+
+Every skill run opens the dashboard in the default browser. It merges the canonical cross-role tracker with richer `jobs/*/job.json` records and refreshes from disk every minute. The server is dependency-free, binds only to `127.0.0.1`, and is read-only.
+
+To open it manually:
+
+```bash
+python3 scripts/job_search_dashboard.py /path/to/job-search-workspace --open
+```
