@@ -10,6 +10,9 @@
   "applications_directory": "applications",
   "tailored_resume_directory": "resumes/tailored",
   "referrals_directory": "referrals",
+  "linkedin_networking_profile_path": "referrals/linkedin-networking-profile.json",
+  "linkedin_outreach_ledger_path": "referrals/linkedin-outreach-ledger.json",
+  "linkedin_pull_directory": "referrals/linkedin-pulls",
   "daily_directory": "daily",
   "custom_fields": {}
 }

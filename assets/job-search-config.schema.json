@@ -24,6 +24,9 @@
     "applications_directory": {"type": "string"},
     "tailored_resume_directory": {"type": "string"},
     "referrals_directory": {"type": "string"},
+    "linkedin_networking_profile_path": {"type": "string"},
+    "linkedin_outreach_ledger_path": {"type": "string"},
+    "linkedin_pull_directory": {"type": "string"},
     "daily_directory": {"type": "string"},
     "custom_fields": {"type": "object"}
   },

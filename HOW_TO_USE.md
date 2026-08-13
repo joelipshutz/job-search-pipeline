@@ -27,6 +27,7 @@ The initializer creates a private workspace with:
 - folders for raw resume and job-description sources;
 - one JSON record per job and tailoring plan;
 - an application tracker, review records, referrals, tailored resumes, and daily summaries;
+- a structured LinkedIn networking profile, outreach ledger, and dated pull reports;
 - local JSON Schemas for the core data files.
 
 The profile checker runs at the beginning of every workflow. If a required section is missing, the skill returns to setup and asks only for the missing information. Optional or sensitive values may be recorded with `ask`, `decline`, or `leave_blank` handling instead of being disclosed.
@@ -62,7 +63,15 @@ Or ask for one bucket:
 
 > Research referral paths for my submitted roles and draft the messages.
 
+> Do a LinkedIn pull.
+
 The tracker is updated throughout the run, including employer responses and referral status.
+
+## Build the networking profile
+
+The referral setup asks for the candidate's complete, usable connection surface: employers, teams, products, schools, military service, locations, professional communities, meaningful mutuals, approved interests, message preferences, and outreach examples. When browser access is available, it also reviews the candidate's own visible LinkedIn profile and records only verifiable, permitted signals.
+
+Each new message uses one primary shared anchor. Narrow overlap is preferred to broad similarity, and a referral is never requested in the opener. The daily pull distinguishes neutral replies, positive replies, offers to help, referral offers, completed referrals, declines, and stale threads so the next message matches what actually happened.
 
 ## Open the dashboard manually
 

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "linkedin-outreach-ledger.schema.json",
+  "title": "LinkedIn Outreach Ledger",
+  "type": "object",
+  "required": ["schema_version", "last_pull_at", "contacts", "custom_fields"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "last_pull_at": {"type": ["string", "null"]},
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["contact_id", "name", "profile_url", "current_company", "current_role", "connection_degree", "job_ids", "shared_anchor", "state", "last_inbound_at", "last_outbound_at", "last_checked_at", "next_action", "approval_status", "result", "custom_fields"],
+        "properties": {
+          "contact_id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "profile_url": {"type": ["string", "null"]},
+          "current_company": {"type": ["string", "null"]},
+          "current_role": {"type": ["string", "null"]},
+          "connection_degree": {"enum": ["first", "second", "third_or_more", "unknown"]},
+          "job_ids": {"type": "array", "items": {"type": "string"}},
+          "shared_anchor": {
+            "type": ["object", "null"],
+            "required": ["candidate_signal_id", "label", "evidence_refs", "score", "reason"],
+            "properties": {
+              "candidate_signal_id": {"type": ["string", "null"]},
+              "label": {"type": "string"},
+              "evidence_refs": {"type": "array", "items": {"type": "string"}},
+              "score": {"type": "number", "minimum": 0, "maximum": 11},
+              "reason": {"type": "string"}
+            },
+            "additionalProperties": false
+          },
+          "state": {"enum": ["candidate_found", "connection_note_drafted", "connection_requested", "connected_no_reply", "replied_neutral", "replied_positive_no_offer", "help_offered", "referral_asked", "referral_offered", "referral_submitted", "declined", "no_credible_path", "stale"]},
+          "last_inbound_at": {"type": ["string", "null"]},
+          "last_outbound_at": {"type": ["string", "null"]},
+          "last_checked_at": {"type": ["string", "null"]},
+          "next_action": {"type": ["string", "null"]},
+          "approval_status": {"enum": ["not_requested", "pending", "approved", "rejected", "not_applicable"]},
+          "result": {"type": ["string", "null"]},
+          "custom_fields": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "custom_fields": {"type": "object"}
+  },
+  "additionalProperties": false
+}

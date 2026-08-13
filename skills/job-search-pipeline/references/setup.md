@@ -22,6 +22,9 @@ This creates:
 - `applications/`
 - `resumes/tailored/`
 - `referrals/`
+- `referrals/linkedin-networking-profile.json`
+- `referrals/linkedin-outreach-ledger.json`
+- `referrals/linkedin-pulls/`
 - `daily/`
 
 Do not overwrite an existing file unless the user explicitly asks.
@@ -115,9 +118,15 @@ Default to no external submission or communication without explicit approval.
 
 ## 7. Referral graph and successful model
 
-Capture genuine affiliation signals such as former employers, teams, schools, military service, professional communities, and meaningful mutual connections under `referrals.affiliations`.
+Read the `linkedin-referral-pull` skill's `references/networking-setup.md` completely. Create the configured LinkedIn networking profile and outreach ledger.
 
-Ask the candidate for one or more outreach threads that worked. Record the successful structure, tone, specificity, and ask. Store message drafts and outcomes locally; do not bundle personal conversations into the plugin.
+Ask the candidate, in one compact intake, to share the connection surface they want available for matching: employers, teams, products, functions, schools, fellowships, military service, locations, professional groups, volunteer work, communities, approved hobbies or identities, meaningful mutuals, successful and failed outreach examples, voice preferences, and forbidden topics. Let them mark signals public, private context, or never use.
+
+When browser access is available, verify the signed-in identity and review the candidate's own visible LinkedIn profile for About, Experience, Education, certifications, volunteer work, organizations, location, and relevant public interests. Reconcile those facts with local evidence. Never inspect hidden browser data or infer sensitive traits. If access is unavailable or the candidate declines, record that honestly.
+
+Also capture genuine affiliation signals under `referrals.affiliations` for compatibility with the base profile. New work should use the structured networking profile as the detailed source of truth.
+
+Ask the candidate for one or more outreach threads that worked. Record the successful structure, tone, specificity, ask, reply, and outcome. Store raw messages and outcomes locally; do not bundle personal conversations into the plugin.
 
 ## 8. Setup review
 
@@ -127,6 +136,7 @@ Show a concise setup summary with:
 - unknown or sensitive items still requiring input;
 - target-role rubric;
 - approval gates;
+- networking-profile readiness and any pending LinkedIn self-profile review;
 - tracker location;
 - the proposed daily operating volume.
 

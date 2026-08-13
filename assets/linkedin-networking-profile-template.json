@@ -1,0 +1,32 @@
+{
+  "$schema": "../schemas/linkedin-networking-profile.schema.json",
+  "schema_version": "1.0.0",
+  "setup": {
+    "status": "incomplete",
+    "user_intake_completed_at": null,
+    "linkedin_profile": {
+      "status": "pending_review",
+      "profile_url": null,
+      "checked_at": null
+    },
+    "last_reviewed_at": null
+  },
+  "identity_signals": [],
+  "message_preferences": {
+    "tone": ["warm", "direct", "specific"],
+    "connection_note_max_characters": 300,
+    "default_method": "opinion_first",
+    "follow_up_business_days": 5,
+    "daily_new_contact_limit": 5,
+    "avoid": [
+      "generic flattery",
+      "overclaiming the relationship",
+      "listing multiple weak commonalities",
+      "asking for a referral in the opener"
+    ],
+    "custom_fields": {}
+  },
+  "successful_examples": [],
+  "source_refs": [],
+  "custom_fields": {}
+}

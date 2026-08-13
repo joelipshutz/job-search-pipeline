@@ -1,0 +1,7 @@
+{
+  "$schema": "../schemas/linkedin-outreach-ledger.schema.json",
+  "schema_version": "1.0.0",
+  "last_pull_at": null,
+  "contacts": [],
+  "custom_fields": {}
+}

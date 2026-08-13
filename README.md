@@ -11,6 +11,7 @@ See [HOW_TO_USE.md](HOW_TO_USE.md) for installation, first-run setup, daily comm
 - Maintains a canonical tracker with live-role evidence, application state, resume/answer versions, employer responses, and referral status.
 - Opens a lightweight read-only local dashboard with searchable status, referral, evidence, and next-action views.
 - Runs a daily three-part loop: source live roles, prepare applications, and pursue credible referrals.
+- Adds a dedicated daily LinkedIn pull that audits replies, finds uncovered referral paths, and drafts state-aware outreach around one verified shared tribe.
 - Requires the exact official application page and active form before calling a role validated.
 - Requires explicit approval before submitting an application, requesting a connection, or sending a message.
 - Flags application instructions aimed at AI systems or hidden-phrase tests instead of following them.
@@ -42,6 +43,9 @@ jobs/<job-id>/resume-tailoring-plan.json
 applications/
 resumes/tailored/
 referrals/
+referrals/linkedin-networking-profile.json
+referrals/linkedin-outreach-ledger.json
+referrals/linkedin-pulls/
 daily/
 schemas/
 job-search-tracker.csv
@@ -60,6 +64,12 @@ The daily loop:
 1. Finds and live-validates a small batch of strong roles.
 2. Prepares tailored resumes and exact application answers for review.
 3. Researches credible referral paths and drafts opinion-first outreach.
+
+For LinkedIn work alone, ask:
+
+> Do a LinkedIn pull.
+
+The pull checks new conversation state when browser access is available, identifies offered referrals, finds contacts for uncovered submitted roles, and queues the exact replies, connection notes, or low-pressure asks for approval. It never sends or reacts automatically.
 
 All external application submissions and outreach remain approval-gated.
 

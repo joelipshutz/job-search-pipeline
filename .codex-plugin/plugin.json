@@ -1,7 +1,7 @@
 {
   "name": "job-search-pipeline",
-  "version": "0.3.0+codex.20260813",
-  "description": "Set up and operate a rigorous job-search pipeline for sourcing, tailored applications, tracking, and referral outreach.",
+  "version": "0.3.0+codex.20260813191256",
+  "description": "Set up and operate a rigorous job-search pipeline for sourcing, tailored applications, tracking, and tribe-based LinkedIn referral outreach.",
   "author": {
     "name": "Joe Lipshutz"
   },
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "Job Search Pipeline",
     "shortDescription": "Source, apply, track, and review status locally.",
-    "longDescription": "A reusable job-search operating system with a local status dashboard, first-run setup, live role validation, tailored application preparation, approval gates, referral outreach, and a daily pipeline review.",
+    "longDescription": "A reusable job-search operating system with a local status dashboard, first-run setup, live role validation, tailored application preparation, approval gates, tribe-based LinkedIn referral pulls, and a daily pipeline review.",
     "developerName": "Joe Lipshutz",
     "category": "Productivity",
     "capabilities": [
@@ -18,6 +18,8 @@
       "structured resume evidence",
       "application preparation",
       "referral outreach",
+      "LinkedIn inbox and referral pulls",
+      "shared-affinity message matching",
       "pipeline tracking",
       "local status dashboard"
     ],

@@ -4,6 +4,8 @@
 
 - Employer updates:
 - Referral updates:
+- LinkedIn pull completed or blocked:
+- Replies and optional reactions awaiting approval:
 
 ## Sourcing
 
@@ -29,4 +31,3 @@
 1.
 2.
 3.
-

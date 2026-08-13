@@ -2,9 +2,11 @@
 
 Run the three stages in order. Bias toward completing a small high-quality batch rather than collecting a large stale backlog.
 
-## Optional stage 0: response audit
+## Stage 0: LinkedIn and response audit
 
-If mailbox or recruiter-channel access is authorized, check for confirmations, recruiter outreach, scheduling, rejections, and referral responses. Verify the account identity before drawing conclusions. Update the tracker before sourcing new work.
+If the user asks for the daily pipeline or a LinkedIn pull, use the `linkedin-referral-pull` skill and read its daily-pull reference completely. Audit unread and newly changed LinkedIn threads, classify conversation state, queue responses and optional reactions, and identify referral offers. Verify the account identity before drawing conclusions. Never connect, react, or send without explicit approval.
+
+If other recruiter-channel access is authorized, also check for confirmations, scheduling, and rejections. Update the tracker before sourcing new work. If live browser access is unavailable, say which checks remain blocked and continue safe offline work.
 
 Before stage 0 or stage 1, run the candidate-profile checker. If setup is incomplete, stop this workflow and complete the missing setup sections first.
 
@@ -38,11 +40,11 @@ For the highest-priority one to three roles:
 
 For every newly submitted role and any older submitted role without referral coverage:
 
-1. Research credible contacts: direct connections, shared employers or teams, alumni, military/veteran ties, domain overlap, and meaningful mutual connections.
+1. Use the `linkedin-referral-pull` skill and networking profile to research credible contacts: direct connections, shared employers or teams, alumni, military/veteran ties, domain overlap, and meaningful mutual connections.
 2. Prioritize quality over volume and record why each connection is reasonable.
 3. Check whether the candidate is already connected.
 4. Study the candidate's successful outreach model before drafting.
-5. Draft the opinion-first opener: genuine context plus a plain question about working there; no referral ask in the opener.
+5. Select the single strongest verified shared tribe, then draft the opinion-first opener: one genuine anchor plus a plain question about working there; no referral ask in the opener.
 6. Draft the two follow-ups: one for volunteered help and one low-pressure ask after a positive reply.
 7. Queue messages for review. Do not click Connect or Send without explicit approval.
 8. When outreach is sent, immediately update the referral columns. A request is not a completed referral.

@@ -32,6 +32,7 @@ def main() -> int:
         "jobs/_template",
         "job-sources",
         "referrals",
+        "referrals/linkedin-pulls",
         "resume-sources",
         "resumes/tailored",
         "schemas",
@@ -55,6 +56,18 @@ def main() -> int:
         ),
         copy_if_missing(assets / "resume-sources-readme.md", workspace / "resume-sources" / "README.md"),
         copy_if_missing(assets / "job-sources-readme.md", workspace / "job-sources" / "README.md"),
+        copy_if_missing(
+            assets / "linkedin-networking-profile-template.json",
+            workspace / "referrals" / "linkedin-networking-profile.json",
+        ),
+        copy_if_missing(
+            assets / "linkedin-outreach-ledger-template.json",
+            workspace / "referrals" / "linkedin-outreach-ledger.json",
+        ),
+        copy_if_missing(
+            assets / "linkedin-pull-template.md",
+            workspace / "referrals" / "linkedin-pulls" / "linkedin-pull-template.md",
+        ),
     ]
 
     for schema_name in (
@@ -63,6 +76,8 @@ def main() -> int:
         "resume-facts.schema.json",
         "job-record.schema.json",
         "resume-tailoring-plan.schema.json",
+        "linkedin-networking-profile.schema.json",
+        "linkedin-outreach-ledger.schema.json",
     ):
         results.append(copy_if_missing(assets / schema_name, workspace / "schemas" / schema_name))
 

@@ -42,6 +42,7 @@ The checker returns machine-readable JSON. If `setup_required` is `true`, read `
 - First run, missing `candidate-profile.json`, or an incomplete profile check: read `references/setup.md` completely and complete setup before applying.
 - Any tracker creation or update: read `references/tracker.md` completely.
 - Daily sourcing, application preparation, or referral work: read `references/daily-workflow.md` completely.
+- A request to "do a LinkedIn pull," check LinkedIn messages, find referral paths, or optimize LinkedIn copy: use the `linkedin-referral-pull` skill. It owns the networking profile, one-anchor matching, inbox state machine, and daily outreach review.
 
 If the user asks to initialize a workspace, prefer the provided script:
 
@@ -81,6 +82,9 @@ Use these default files when they exist:
 - `applications/<company>-<role>.md` — full application package and evidence.
 - `resumes/tailored/` — role-specific resume files.
 - `referrals/` — contact research and approved/unsent drafts.
+- `referrals/linkedin-networking-profile.json` — verified candidate affiliation signals and outreach preferences.
+- `referrals/linkedin-outreach-ledger.json` — contact, conversation-state, anchor, and approval history.
+- `referrals/linkedin-pulls/` — dated inbox audits and review queues.
 - `daily/` — dated operating summaries.
 
 Do not silently create a second tracker. If an established tracker exists, adapt its schema and keep it canonical.
@@ -93,11 +97,11 @@ Never tailor directly from memory. Read `data/resume-facts.json` and select only
 
 ## Referral method
 
-After an application is submitted, find credible connection paths: direct connections, shared employers, shared teams, alumni, military/veteran affinity, mutual connections, or domain-relevant overlap. Never manufacture familiarity.
+After an application is submitted, use the dedicated `linkedin-referral-pull` skill to find credible connection paths and advance replies. Never manufacture familiarity.
 
 Before drafting, inspect the candidate's recent outreach that received useful responses. Reuse its cadence and tone. The default sequence is:
 
-1. Mention one genuine shared context or reason for reaching out.
+1. Mention one genuine shared context or reason for reaching out. Choose the narrowest verified shared tribe and use no more than one supporting clue.
 2. Ask plainly what the person thinks about working at the company or team.
 3. Do not ask for a referral in the opener.
 4. If they volunteer help, respond warmly, share the exact role and resume, and ask what they know about the team.
