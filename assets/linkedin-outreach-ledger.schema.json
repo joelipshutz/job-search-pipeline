@@ -8,6 +8,22 @@
     "$schema": {"type": "string"},
     "schema_version": {"type": "string", "const": "1.0.0"},
     "last_pull_at": {"type": ["string", "null"]},
+    "style_learnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["learning_id", "rule", "evidence_refs", "confidence", "updated_at", "custom_fields"],
+        "properties": {
+          "learning_id": {"type": "string", "minLength": 1},
+          "rule": {"type": "string", "minLength": 1},
+          "evidence_refs": {"type": "array", "items": {"type": "string"}},
+          "confidence": {"enum": ["tentative", "confirmed", "proven"]},
+          "updated_at": {"type": ["string", "null"]},
+          "custom_fields": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    },
     "contacts": {
       "type": "array",
       "items": {
@@ -40,6 +56,22 @@
           "next_action": {"type": ["string", "null"]},
           "approval_status": {"enum": ["not_requested", "pending", "approved", "rejected", "not_applicable"]},
           "result": {"type": ["string", "null"]},
+          "copy_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["version_type", "text", "captured_at", "source", "verified_sent", "custom_fields"],
+              "properties": {
+                "version_type": {"enum": ["assistant_draft", "user_edited_draft", "final_sent_copy"]},
+                "text": {"type": "string", "minLength": 1},
+                "captured_at": {"type": ["string", "null"]},
+                "source": {"enum": ["assistant", "user_edit", "linkedin_live_check", "user_confirmation"]},
+                "verified_sent": {"type": "boolean"},
+                "custom_fields": {"type": "object"}
+              },
+              "additionalProperties": false
+            }
+          },
           "custom_fields": {"type": "object"}
         },
         "additionalProperties": false

@@ -71,7 +71,7 @@ The tracker is updated throughout the run, including employer responses and refe
 
 The referral setup asks for the candidate's complete, usable connection surface: employers, teams, products, schools, military service, locations, professional communities, meaningful mutuals, approved interests, message preferences, and outreach examples. When browser access is available, it also reviews the candidate's own visible LinkedIn profile and records only verifiable, permitted signals.
 
-Each new message uses one primary shared anchor. Narrow overlap is preferred to broad similarity, and a referral is never requested in the opener. The daily pull distinguishes neutral replies, positive replies, offers to help, referral offers, completed referrals, declines, and stale threads so the next message matches what actually happened.
+Each new message uses one primary shared or relevance anchor. Narrow overlap is preferred to broad similarity, shared-identity language is used only when it is genuinely symmetric, and a referral is never requested in the opener. The skill preserves assistant drafts, candidate edits, verified sent copy, replies, and outcomes; the candidate's real copy then outranks generic templates on later runs. The daily pull distinguishes neutral replies, positive replies, offers to help, referral offers, completed referrals, declines, and stale threads so the next message matches what actually happened.
 
 ## Open the dashboard manually
 

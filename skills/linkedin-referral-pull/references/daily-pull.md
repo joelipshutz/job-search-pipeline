@@ -5,9 +5,10 @@ Run at most once per local calendar day unless the user explicitly asks to refre
 ## 1. Establish state
 
 1. Read the last pull timestamp from the outreach ledger.
-2. Read submitted roles and identify those without `Referred`, `Referral offered`, or another credible active path.
-3. Open LinkedIn only when the user requested the pull and browser access is available.
-4. Verify the signed-in profile before inspecting messages or connection state.
+2. Read ledger `style_learnings`, contact `copy_history`, and successful networking examples before drafting.
+3. Read submitted roles and identify those without `Referred`, `Referral offered`, or another credible active path.
+4. Open LinkedIn only when the user requested the pull and browser access is available.
+5. Verify the signed-in profile before inspecting messages or connection state.
 
 If browser access or authentication is unavailable, record the limitation and continue with offline role and contact work. Do not say that messages were checked.
 
@@ -58,3 +59,14 @@ Update the outreach ledger, role referral fields, and canonical tracker. Write a
 - checks blocked by missing browser access or authentication.
 
 Set `last_pull_at` only after a live inbox audit succeeds. An offline-only pass may have its own dated summary but must not masquerade as a successful inbox pull.
+
+After the candidate edits or sends a message, reconcile the ledger before the next drafting batch:
+
+1. preserve the assistant draft;
+2. capture the candidate-edited text when supplied;
+3. capture exact final sent text only when the interface verifies it or the candidate confirms it;
+4. record the reply and outcome without treating friendliness as a referral;
+5. compare versions and update durable style learnings;
+6. let verified sent copy and outcomes outweigh generic templates on the next run.
+
+Never guess an exact sent set from phrases such as "most of those." Keep uncertain contacts in their last verified state and record the general style feedback separately.

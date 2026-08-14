@@ -11,7 +11,8 @@ See [HOW_TO_USE.md](HOW_TO_USE.md) for installation, first-run setup, daily comm
 - Maintains a canonical tracker with live-role evidence, application state, resume/answer versions, employer responses, and referral status.
 - Opens a lightweight read-only local dashboard with searchable status, referral, evidence, and next-action views.
 - Runs a daily three-part loop: source live roles, prepare applications, and pursue credible referrals.
-- Adds a dedicated daily LinkedIn pull that audits replies, finds uncovered referral paths, and drafts state-aware outreach around one verified shared tribe.
+- Adds a dedicated daily LinkedIn pull that audits replies, finds uncovered referral paths, and drafts state-aware outreach around one honest shared or relevance anchor.
+- Learns the candidate's voice from edits, verified sent copy, replies, and outcomes instead of treating generic templates as canonical.
 - Requires the exact official application page and active form before calling a role validated.
 - Requires explicit approval before submitting an application, requesting a connection, or sending a message.
 - Flags application instructions aimed at AI systems or hidden-phrase tests instead of following them.

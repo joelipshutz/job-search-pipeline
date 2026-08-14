@@ -29,9 +29,24 @@ If the networking profile is missing or incomplete, read `references/networking-
 - For any message drafting, read `references/message-playbook.md` completely.
 - For a daily or inbox pull, read `references/daily-pull.md` completely.
 
+## Voice-learning rule
+
+Treat the candidate's actual language as evidence. Before drafting, read any `style_learnings` and `copy_history` in the outreach ledger plus the successful examples in the networking profile. Use this authority order:
+
+1. verified final sent copy with a useful outcome;
+2. verified final sent copy;
+3. candidate-edited drafts;
+4. successful historical examples;
+5. assistant drafts;
+6. generic patterns in this plugin.
+
+Candidate edits are decisions, not cosmetic noise. Compare each candidate-edited or verified-sent version with the assistant draft and persist the durable difference locally: length, directness, opener, anchor phrasing, ask, punctuation, and words the candidate removed or added. Never store candidate-specific copy or personal voice data in the plugin itself.
+
+Do not label text `final_sent_copy`, change a contact to `connection_requested`, or set `last_outbound_at` unless the live interface verifies the action or the candidate confirms the exact contact and copy. A statement such as "I sent most" is enough to learn the general style preference, but not enough to guess which messages were sent.
+
 ## One-anchor rule
 
-Every opener must land on one primary shared signal. Use at most one supporting clue. Prefer the smallest truthful set: same team beats same employer; same military specialty beats military generally; same school beats working in tech. If no meaningful shared tribe exists, use specific role or domain relevance. Never invent a connection or stack a list of weak similarities.
+Every opener must land on one primary reason for the outreach. Use at most one supporting clue. Prefer the smallest truthful shared set: same team beats same employer; same military specialty beats military generally; same school beats working in tech. Use explicit shared-language such as "fellow" or "we both" only when the relationship is genuinely symmetric and specific. If no meaningful shared tribe exists, use concise candidate credibility plus specific role or domain relevance. Never invent a connection or stack a list of weak similarities.
 
 The opener should prove the shared context briefly, then ask for perspective about the company, team, or work. Do not ask for a referral in the first message.
 

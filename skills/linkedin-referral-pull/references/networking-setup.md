@@ -20,6 +20,7 @@ Use one compact intake round, grouped so the candidate can answer freely. Ask fo
 - genuine hobbies or identities they are comfortable using in professional outreach;
 - meaningful mutual contacts and which names may be mentioned;
 - outreach examples that worked or failed, including the reply and outcome;
+- assistant drafts the candidate edited, the edited text, and exact sent copy when known;
 - preferred voice, message length, follow-up timing, daily contact limit, and topics to avoid.
 
 Do not require sensitive details. Let the candidate mark any signal as public, private context, or never use.
@@ -56,4 +57,4 @@ Only `approved_for_outreach: true` signals may appear in copy.
 
 ## 5. Record examples and readiness
 
-Store source references and a short pattern summary for successful examples; keep raw conversations in the user's workspace. Mark setup complete only after the candidate intake and LinkedIn profile review are both complete or the candidate explicitly declines the LinkedIn review. A partially seeded profile remains useful, but report the limitation.
+Store source references and a short pattern summary for successful examples; keep raw conversations in the user's workspace. Separate assistant drafts, candidate edits, verified sent copy, and outcomes so later runs can learn instead of overwriting history. Summarize repeated edits as candidate-specific style rules—for example, preferred length, directness, opener shape, or words to avoid. Mark setup complete only after the candidate intake and LinkedIn profile review are both complete or the candidate explicitly declines the LinkedIn review. A partially seeded profile remains useful, but report the limitation.
