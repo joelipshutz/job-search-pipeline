@@ -1,6 +1,6 @@
 {
   "name": "job-search-pipeline",
-  "version": "0.4.0+codex.20260816060657",
+  "version": "0.4.1+codex.20260816061234",
   "description": "A private, local job-search operating system with guided onboarding, verified resume data, DOCX/PDF output, tracking, and referral outreach.",
   "author": {
     "name": "Joe Lipshutz",

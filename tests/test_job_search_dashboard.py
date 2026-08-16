@@ -110,6 +110,17 @@ class DashboardTests(unittest.TestCase):
             self.assertEqual(roles, [])
             self.assertTrue(warnings)
 
+    def test_dashboard_reuse_requires_current_version(self):
+        workspace = "/tmp/example-workspace"
+        current = {"workspace": workspace, "version": dashboard.SERVER_VERSION}
+        stale = {"workspace": workspace, "version": "1.0.0"}
+        wrong_workspace = {"workspace": "/tmp/other", "version": dashboard.SERVER_VERSION}
+
+        self.assertTrue(dashboard.reusable_dashboard(current, workspace))
+        self.assertFalse(dashboard.reusable_dashboard(stale, workspace))
+        self.assertFalse(dashboard.reusable_dashboard(wrong_workspace, workspace))
+        self.assertFalse(dashboard.reusable_dashboard(None, workspace))
+
 
 if __name__ == "__main__":
     unittest.main()

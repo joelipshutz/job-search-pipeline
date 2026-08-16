@@ -497,12 +497,20 @@ def port_available(port: int) -> bool:
     return True
 
 
+def reusable_dashboard(health: dict[str, Any] | None, workspace: str) -> bool:
+    return bool(
+        health
+        and health.get("workspace") == workspace
+        and health.get("version") == SERVER_VERSION
+    )
+
+
 def launch(workspace: Path, preferred_port: int, should_open: bool) -> str:
     workspace_string = str(workspace)
     selected_port: int | None = None
     for port in range(preferred_port, preferred_port + MAX_PORT_ATTEMPTS):
         health = health_for_port(port)
-        if health and health.get("workspace") == workspace_string:
+        if reusable_dashboard(health, workspace_string):
             selected_port = port
             break
         if health is None and port_available(port):
@@ -535,7 +543,7 @@ def launch(workspace: Path, preferred_port: int, should_open: bool) -> str:
         deadline = time.monotonic() + 5
         while time.monotonic() < deadline:
             health = health_for_port(selected_port)
-            if health and health.get("workspace") == workspace_string:
+            if reusable_dashboard(health, workspace_string):
                 break
             time.sleep(0.08)
         else:
