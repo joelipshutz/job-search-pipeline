@@ -19,7 +19,18 @@ See [HOW_TO_USE.md](HOW_TO_USE.md) for installation, first-run setup, daily comm
 
 ## Privacy
 
-The plugin contains only blank templates and general workflow instructions. Each user's resume, identity, answers, tracker, contacts, and conversations stay in that user's chosen local workspace.
+The plugin uses a strict two-directory model:
+
+- **Public plugin repository:** reusable skills, scripts, schemas, blank templates, tests, and documentation only.
+- **Private candidate workspace:** identity, email and phone, resumes, career history, application answers, tracker, job records, contacts, messages, and employer responses.
+
+Create the private workspace outside this repository. The initializer refuses to create a workspace inside the plugin checkout, and `.gitignore` provides a second defensive layer. Before publishing or sharing changes, run:
+
+```bash
+python3 scripts/check_public_repo.py
+```
+
+See [PRIVACY.md](PRIVACY.md) for the complete boundary and recovery instructions. Each user's real data stays local and is never part of the shareable repository.
 
 ## First use
 

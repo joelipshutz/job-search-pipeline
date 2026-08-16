@@ -14,6 +14,15 @@ It also opens a lightweight local dashboard showing application status, referral
 
 Clone or download this repository into a local plugin folder, then add it through Codex's plugin interface. The repository contains workflow logic and blank templates only; keep the generated candidate workspace elsewhere.
 
+Use two separate directories. For example:
+
+```text
+~/plugins/job-search-pipeline/    # public/shareable plugin code
+~/Documents/My Job Search/       # private candidate workspace
+```
+
+The initializer will stop if the requested workspace is inside the plugin repository. Review [PRIVACY.md](PRIVACY.md) before publishing a fork or sharing a repository link.
+
 ## First-time setup
 
 Ask:

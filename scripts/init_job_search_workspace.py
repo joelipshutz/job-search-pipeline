@@ -24,6 +24,16 @@ def main() -> int:
     assets = plugin_root / "assets"
     workspace = args.workspace.expanduser().resolve()
 
+    try:
+        workspace.relative_to(plugin_root)
+    except ValueError:
+        pass
+    else:
+        parser.error(
+            "The candidate workspace must be outside the public plugin repository. "
+            "Choose a separate private directory."
+        )
+
     workspace.mkdir(parents=True, exist_ok=True)
     for relative in (
         "applications",

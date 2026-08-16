@@ -1,16 +1,32 @@
 .DS_Store
 __pycache__/
 *.pyc
+.env
+.env.*
+*.key
+*.pem
 
-# Candidate workspaces and private source files do not belong in this plugin repo.
-candidate-profile.json
-job-search-config.json
-job-search-tracker.csv
-resume-sources/
-job-sources/
-jobs/
-applications/
-referrals/
-daily/
-data/
-resumes/
+# This public repository contains reusable code and blank templates only.
+# Real candidate workspaces must live in a separate directory.
+/candidate-profile.*
+/candidate-profile.md
+/job-search-config.*
+/job-search-tracker.*
+/application-confirmations.*
+/resume-fact-bank.*
+/resume-sources/
+/job-sources/
+/jobs/
+/applications/
+/referrals/
+/daily/
+/data/
+/resumes/
+/output/
+/tmp/
+
+# Candidate-provided documents should never be committed to the plugin.
+*.pdf
+*.doc
+*.docx
+*.rtf
