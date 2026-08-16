@@ -42,8 +42,14 @@
     "fact_bank_path": "data/resume-facts.json",
     "default_format": {
       "max_pages": 1,
-      "file_type": "pdf",
+      "file_type": "both",
       "include_link_types": []
+    },
+    "generated_outputs": {
+      "docx_path": null,
+      "pdf_path": null,
+      "page_count": null,
+      "generated_at": null
     },
     "claims_requiring_confirmation": [],
     "custom_fields": {}

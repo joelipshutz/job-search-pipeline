@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "onboarding-status.schema.json",
+  "title": "Job Search Onboarding Status",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "overall_status", "progress_percent", "ready", "sections", "blockers", "warnings", "next_action", "custom_fields"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "generated_at": {"type": ["string", "null"]},
+    "overall_status": {"enum": ["not_started", "in_progress", "ready", "invalid"]},
+    "progress_percent": {"type": "integer", "minimum": 0, "maximum": 100},
+    "ready": {"type": "boolean"},
+    "sections": {
+      "type": "object",
+      "required": ["identity", "resume", "resume_outputs", "standing_answers", "job_search", "approval_policy", "referrals"],
+      "properties": {
+        "identity": {"$ref": "#/$defs/section"},
+        "resume": {"$ref": "#/$defs/section"},
+        "resume_outputs": {"$ref": "#/$defs/section"},
+        "standing_answers": {"$ref": "#/$defs/section"},
+        "job_search": {"$ref": "#/$defs/section"},
+        "approval_policy": {"$ref": "#/$defs/section"},
+        "referrals": {"$ref": "#/$defs/section"}
+      },
+      "additionalProperties": false
+    },
+    "blockers": {"type": "array", "items": {"type": "string"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "next_action": {"type": ["string", "null"]},
+    "custom_fields": {"type": "object"}
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "required": ["status", "blockers", "warnings"],
+      "properties": {
+        "status": {"enum": ["not_started", "in_progress", "ready", "invalid"]},
+        "blockers": {"type": "array", "items": {"type": "string"}},
+        "warnings": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -12,7 +12,7 @@ It also opens a lightweight local dashboard showing application status, referral
 
 ## Install or open the plugin
 
-Clone or download this repository into a local plugin folder, then add it through Codex's plugin interface. The repository contains workflow logic and blank templates only; keep the generated candidate workspace elsewhere.
+Clone or download the public repository into a local plugin folder, then add it through Codex's plugin interface. The repository contains workflow logic and blank templates only; keep the generated candidate workspace elsewhere.
 
 Use two separate directories. For example:
 
@@ -32,6 +32,7 @@ Ask:
 The initializer creates a private workspace with:
 
 - a deterministic `candidate-profile.json`;
+- a persisted `onboarding-status.json` with progress and section blockers;
 - a structured resume fact bank;
 - folders for raw resume and job-description sources;
 - one JSON record per job and tailoring plan;
@@ -43,9 +44,23 @@ The profile checker runs at the beginning of every workflow. If a required secti
 
 ## Add resume and career information
 
-Put untouched PDF, DOCX, TXT, or Markdown resumes in `resume-sources/`. A candidate without a resume can provide a manual career history instead.
+Put untouched PDF, DOCX, TXT, or Markdown resumes in `resume-sources/`, or import one directly:
+
+```bash
+python3 scripts/ingest_resume.py /path/to/job-search-workspace /path/to/resume.pdf --canonical
+```
+
+The importer copies the source, records a SHA-256 fingerprint, extracts text locally, and registers its provenance. A candidate without a resume can provide a manual career history instead.
 
 Verified employers, titles, dates, accomplishments, metrics, and reusable bullet variants live in `data/resume-facts.json`. Each fact has source references, verification state, and an `approved_for_use` flag. Historical or uncertain claims remain unavailable for tailoring until the candidate confirms them.
+
+After confirmation, generate both formats:
+
+```bash
+python3 scripts/render_resume.py /path/to/job-search-workspace --name Candidate_Resume
+```
+
+The renderer creates a matching editable DOCX and PDF under `resumes/tailored/`. Visually inspect every page before using it. Setup is not fully ready until source evidence and usable outputs are both present.
 
 ## Add job information
 
@@ -90,7 +105,7 @@ The dashboard normally opens automatically whenever the skill runs. To launch or
 python3 scripts/job_search_dashboard.py /path/to/job-search-workspace --open
 ```
 
-It reads the tracker configured by `job-search-config.json` and merges matching structured records from `jobs/*/job.json`. It binds only to the local machine (`127.0.0.1`), has no third-party runtime dependencies, and does not write to the workspace.
+It reads the persisted onboarding status, tracker configured by `job-search-config.json`, and matching structured records from `jobs/*/job.json`. It binds only to the local machine (`127.0.0.1`), has no third-party runtime dependencies, and does not write to the workspace.
 
 ## Review and approvals
 
@@ -114,4 +129,4 @@ Run:
 python3 scripts/check_candidate_profile.py /path/to/job-search-workspace
 ```
 
-The command prints JSON. `complete: true` means the required setup is ready. `setup_required: true` lists exactly what still needs to be captured.
+The command prints JSON and refreshes `onboarding-status.json`. `complete: true` means the required setup, verified resume evidence, and usable resume outputs are ready. `setup_required: true` lists exactly what still needs to be captured.

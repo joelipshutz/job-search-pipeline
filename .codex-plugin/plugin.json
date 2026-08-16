@@ -1,20 +1,34 @@
 {
   "name": "job-search-pipeline",
-  "version": "0.3.0+codex.20260814193837",
-  "description": "Set up and operate a rigorous job-search pipeline for sourcing, tailored applications, tracking, and tribe-based LinkedIn referral outreach.",
+  "version": "0.4.0+codex.20260816060657",
+  "description": "A private, local job-search operating system with guided onboarding, verified resume data, DOCX/PDF output, tracking, and referral outreach.",
   "author": {
-    "name": "Joe Lipshutz"
+    "name": "Joe Lipshutz",
+    "url": "https://github.com/joelipshutz"
   },
+  "homepage": "https://github.com/joelipshutz/job-search-pipeline",
+  "repository": "https://github.com/joelipshutz/job-search-pipeline",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "resume",
+    "applications",
+    "linkedin",
+    "career"
+  ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Job Search Pipeline",
-    "shortDescription": "Source, apply, track, and review status locally.",
-    "longDescription": "A reusable job-search operating system with a local status dashboard, first-run setup, live role validation, tailored application preparation, approval gates, tribe-based LinkedIn referral pulls, and a daily pipeline review.",
+    "shortDescription": "Onboard, tailor resumes, track, and find referrals.",
+    "longDescription": "A reusable job-search operating system with guided private onboarding, machine-readable readiness, verified resume ingestion, DOCX/PDF generation, a local dashboard, live role validation, approval gates, referral pulls, and daily review.",
     "developerName": "Joe Lipshutz",
     "category": "Productivity",
     "capabilities": [
       "job sourcing",
       "candidate setup validation",
+      "persisted onboarding readiness",
+      "resume ingestion",
+      "DOCX and PDF resume generation",
       "structured resume evidence",
       "application preparation",
       "referral outreach",
@@ -23,6 +37,10 @@
       "pipeline tracking",
       "local status dashboard"
     ],
-    "defaultPrompt": "Set up or run my job-search pipeline."
+    "defaultPrompt": [
+      "Set up my private job-search workspace.",
+      "Run my job-search pipeline.",
+      "Do a LinkedIn referral pull."
+    ]
   }
 }

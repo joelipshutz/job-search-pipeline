@@ -38,6 +38,7 @@ def main() -> int:
     for relative in (
         "applications",
         "data",
+        "data/resume-extracted",
         "daily",
         "jobs/_template",
         "job-sources",
@@ -52,6 +53,7 @@ def main() -> int:
     results = [
         copy_if_missing(assets / "job-search-config-template.json", workspace / "job-search-config.json"),
         copy_if_missing(assets / "candidate-profile-template.json", workspace / "candidate-profile.json"),
+        copy_if_missing(assets / "onboarding-status-template.json", workspace / "onboarding-status.json"),
         copy_if_missing(assets / "resume-facts-template.json", workspace / "data" / "resume-facts.json"),
         copy_if_missing(assets / "job-search-tracker-template.csv", workspace / "job-search-tracker.csv"),
         copy_if_missing(assets / "daily-review-template.md", workspace / "daily" / "daily-review-template.md"),
@@ -83,6 +85,7 @@ def main() -> int:
     for schema_name in (
         "job-search-config.schema.json",
         "candidate-profile.schema.json",
+        "onboarding-status.schema.json",
         "resume-facts.schema.json",
         "job-record.schema.json",
         "resume-tailoring-plan.schema.json",

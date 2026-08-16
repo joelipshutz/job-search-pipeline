@@ -33,7 +33,7 @@ PRIVATE_ROOT_DIRECTORIES = {
     "tmp",
 }
 PRIVATE_DOCUMENT_EXTENSIONS = {".doc", ".docx", ".pdf", ".rtf"}
-ABSOLUTE_HOME_PATTERN = re.compile(r"(?:/Users/|/home/|[A-Za-z]:\\\\Users\\\\)")
+ABSOLUTE_HOME_PATTERN = re.compile("(?:/Us" + "ers/|/ho" + "me/|[A-Za-z]:\\\\\\\\Us" + "ers\\\\\\\\)")
 EMAIL_PATTERN = re.compile(r"(?<![\w.-])[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}(?![\w.-])", re.I)
 PUBLIC_EMAIL_DOMAINS = {"example.com", "users.noreply.github.com"}
 

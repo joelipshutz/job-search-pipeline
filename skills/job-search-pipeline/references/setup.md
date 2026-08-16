@@ -13,6 +13,7 @@ python3 <plugin-root>/scripts/init_job_search_workspace.py <workspace-path>
 This creates:
 
 - `candidate-profile.json`
+- `onboarding-status.json`
 - `job-search-config.json`
 - `data/resume-facts.json`
 - `resume-sources/`
@@ -35,7 +36,7 @@ Run the deterministic setup check:
 python3 <plugin-root>/scripts/check_candidate_profile.py <workspace-path>
 ```
 
-Use its `missing` list to ask only for incomplete required sections. Keep setup status `incomplete` until all required sections are reviewed. Then set `setup.status` to `complete`, add every required section to `completed_sections`, set `completed_at`, and rerun the checker. Exit code `2` means setup is incomplete; exit code `1` means the JSON is invalid.
+The checker validates the profile, fact bank, and networking profile against their schemas and atomically persists `onboarding-status.json`. Use its `missing` list to ask only for incomplete required sections. Keep setup status `incomplete` until all required sections are reviewed. Then set `setup.status` to `complete`, add every required section to `completed_sections`, set `completed_at`, and rerun the checker. Exit code `2` means setup is incomplete; exit code `1` means one or more JSON files are invalid.
 
 ## 2. Candidate identity and links
 
@@ -50,7 +51,7 @@ Confirm and record under `identity` and `links`:
 
 ## 3. Resume evidence
 
-Put untouched candidate-supplied PDFs, DOCX files, TXT files, and Markdown resumes in `resume-sources/`. Identify:
+Read `resume-workflow.md` completely before handling a resume. Put untouched candidate-supplied PDFs, DOCX files, TXT files, and Markdown resumes in `resume-sources/`, then run the resume ingester so the source is copied, hashed, and extracted reproducibly. Identify:
 
 - canonical current resume PDF;
 - matching editable source;
@@ -59,6 +60,8 @@ Put untouched candidate-supplied PDFs, DOCX files, TXT files, and Markdown resum
 - a fact bank at `data/resume-facts.json` containing corroborated titles, dates, accomplishments, metrics, domains, tools, bullet variants, and source references.
 
 Give every source a stable `source_id`. Give every position and bullet a stable ID. Mark unsupported or placeholder claims `do_not_use`; mark material historical-only claims `needs_confirmation` and `approved_for_use: false`. Ask before promoting them to verified. Never modify the raw source file to make the JSON appear supported.
+
+After the candidate confirms the structured facts, render the canonical resume in both editable DOCX and matching PDF form. Visually inspect every rendered page before declaring resume setup ready. The onboarding checker treats usable source evidence and usable resume outputs as separate requirements.
 
 ## 4. Standing application answers
 
@@ -137,6 +140,8 @@ Show a concise setup summary with:
 - target-role rubric;
 - approval gates;
 - networking-profile readiness and any pending LinkedIn self-profile review;
+- resume-evidence readiness and DOCX/PDF output readiness as separate lines;
+- persisted onboarding progress from `onboarding-status.json`;
 - tracker location;
 - the proposed daily operating volume.
 

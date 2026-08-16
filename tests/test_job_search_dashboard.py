@@ -53,9 +53,18 @@ class DashboardTests(unittest.TestCase):
         (workspace / "jobs" / "example").mkdir(parents=True)
         (workspace / "jobs" / "new-role").mkdir(parents=True)
         (workspace / "job-search-config.json").write_text(
-            json.dumps({"tracker_path": "job-search-tracker.md", "jobs_directory": "jobs"}),
+            json.dumps({
+                "tracker_path": "job-search-tracker.md",
+                "jobs_directory": "jobs",
+                "onboarding_status_path": "onboarding-status.json",
+            }),
             encoding="utf-8",
         )
+        onboarding = json.loads((PLUGIN_ROOT / "assets" / "onboarding-status-template.json").read_text(encoding="utf-8"))
+        onboarding.update({"overall_status": "ready", "progress_percent": 100, "ready": True, "next_action": None})
+        for section in onboarding["sections"].values():
+            section["status"] = "ready"
+        (workspace / "onboarding-status.json").write_text(json.dumps(onboarding), encoding="utf-8")
         (workspace / "job-search-tracker.md").write_text(TRACKER, encoding="utf-8")
         (workspace / "jobs" / "example" / "job.json").write_text(
             json.dumps(record("example", "Example Co", "Staff Product Manager", "Submitted")),
@@ -78,6 +87,8 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(payload["summary"]["submitted"], 1)
         self.assertEqual(payload["summary"]["preparing"], 1)
         self.assertEqual(payload["warnings"], [])
+        self.assertTrue(payload["onboarding"]["ready"])
+        self.assertEqual(payload["onboarding"]["progress_percent"], 100)
 
         example = next(role for role in payload["roles"] if role["company"] == "Example Co")
         self.assertEqual(example["source_type"], "tracker_and_job_record")
@@ -89,6 +100,7 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(dashboard.canonical_stage("Recruiter screen — action needed")["group"], "interview")
         self.assertEqual(dashboard.canonical_stage("Materials drafted")["group"], "preparing")
         self.assertEqual(dashboard.canonical_stage("Rejected")["group"], "closed")
+        self.assertEqual(dashboard.canonical_stage("Awaiting candidate review")["key"], "ready_for_review")
 
     def test_tracker_parser_reports_missing_table(self):
         with tempfile.TemporaryDirectory() as directory:

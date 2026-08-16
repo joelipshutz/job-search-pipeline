@@ -102,6 +102,17 @@
           },
           "additionalProperties": false
         },
+        "generated_outputs": {
+          "type": "object",
+          "required": ["docx_path", "pdf_path", "page_count", "generated_at"],
+          "properties": {
+            "docx_path": {"type": ["string", "null"]},
+            "pdf_path": {"type": ["string", "null"]},
+            "page_count": {"type": ["integer", "null"], "minimum": 1},
+            "generated_at": {"type": ["string", "null"]}
+          },
+          "additionalProperties": false
+        },
         "claims_requiring_confirmation": {"type": "array", "items": {"type": "string"}},
         "custom_fields": {"type": "object"}
       },

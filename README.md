@@ -6,8 +6,9 @@ See [HOW_TO_USE.md](HOW_TO_USE.md) for installation, first-run setup, daily comm
 
 ## What it does
 
-- Creates a deterministic private JSON candidate profile with setup status, resume facts, standing application answers, job preferences, approval rules, and extensible custom fields.
-- Keeps raw resume and job-description files alongside a structured, provenance-aware fact bank for safe resume tailoring.
+- Creates a deterministic private JSON candidate profile plus a persisted, machine-readable onboarding status that every check-in can inspect.
+- Imports PDF, DOCX, TXT, and Markdown resumes into a structured, provenance-aware evidence workflow.
+- Produces matching editable DOCX and PDF resumes from approved facts and verifies that usable outputs exist before setup is called ready.
 - Maintains a canonical tracker with live-role evidence, application state, resume/answer versions, employer responses, and referral status.
 - Opens a lightweight read-only local dashboard with searchable status, referral, evidence, and next-action views.
 - Runs a daily three-part loop: source live roles, prepare applications, and pursue credible referrals.
@@ -34,11 +35,23 @@ See [PRIVACY.md](PRIVACY.md) for the complete boundary and recovery instructions
 
 ## First use
 
-Ask Codex:
+Install the local document dependencies once:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+For a clean Codex install, clone the repository into `~/plugins/job-search-pipeline`, then ask Codex:
+
+> Add this job-search-pipeline folder to my personal plugin marketplace, install it, and start a new setup task.
+
+Codex will create the local marketplace entry and install the plugin. Candidate data is created in a separate directory that the user chooses.
+
+Then ask:
 
 > Set up my job-search pipeline in this folder.
 
-The setup flow creates `candidate-profile.json`, validates required sections, and creates the tracker and working folders. If the profile is incomplete, every later run automatically returns to setup. It does not transmit or submit anything.
+The setup flow creates `candidate-profile.json` and `onboarding-status.json`, validates required sections and evidence, and creates the tracker and working folders. If the profile is incomplete, every later run automatically returns to the exact missing setup section. It does not transmit or submit anything.
 
 Users can drop PDFs, DOCX files, or text resumes into `resume-sources/` and job descriptions into `job-sources/`. Verified claims and reusable bullet variants live in `data/resume-facts.json`; role-specific facts and tailoring choices live under `jobs/<job-id>/`.
 
@@ -46,6 +59,7 @@ Users can drop PDFs, DOCX files, or text resumes into `resume-sources/` and job 
 
 ```text
 candidate-profile.json
+onboarding-status.json
 job-search-config.json
 data/resume-facts.json
 resume-sources/
@@ -63,7 +77,7 @@ schemas/
 job-search-tracker.csv
 ```
 
-The plugin includes only blank examples and schemas. Generated candidate workspaces should never be committed to this repository.
+The plugin includes only blank examples and schemas. Generated candidate workspaces should never be committed to this repository. The local dashboard shows onboarding progress and section-level blockers before the role pipeline.
 
 ## Daily use
 
@@ -85,6 +99,22 @@ The pull checks new conversation state when browser access is available, identif
 
 All external application submissions and outreach remain approval-gated.
 
+## Resume workflow
+
+Import a source resume:
+
+```bash
+python3 scripts/ingest_resume.py /path/to/job-search-workspace /path/to/resume.pdf --canonical
+```
+
+After extracted claims are reviewed and approved in `data/resume-facts.json`, generate the editable and delivery formats:
+
+```bash
+python3 scripts/render_resume.py /path/to/job-search-workspace --name Candidate_Resume
+```
+
+The renderer writes a DOCX and matching PDF under `resumes/tailored/`. The setup checker separately reports source-evidence readiness and output readiness.
+
 Whenever the skill starts, it briefly restates the three operating buckets—find, prepare/apply, and referrals—so the user can immediately see what it covers and what will happen next.
 
 ## Local dashboard
@@ -96,3 +126,5 @@ To open it manually:
 ```bash
 python3 scripts/job_search_dashboard.py /path/to/job-search-workspace --open
 ```
+
+The dashboard reads only local files, binds only to `127.0.0.1`, and does not upload candidate data.

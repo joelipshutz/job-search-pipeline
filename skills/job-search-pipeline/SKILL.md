@@ -17,31 +17,38 @@ Whenever this skill is invoked, begin with a short user-facing summary of its th
 
 Then state whether the profile is ready or setup is required, and which bucket(s) the current request will advance. Keep this summary compact; do not turn it into a long preamble.
 
-## Open the local dashboard on every run
-
-After identifying the workspace, launch its read-only pipeline dashboard:
-
-```bash
-python3 <plugin-root>/scripts/job_search_dashboard.py <workspace-path> --open
-```
-
-The launcher binds only to `127.0.0.1`, reuses an existing dashboard for the same workspace, and prints the local URL. It reads the tracker declared in `job-search-config.json` plus `jobs/*/job.json`; it never edits either source. Treat launch failure as non-blocking: continue the requested workflow and briefly report the error instead of retrying repeatedly.
-
 ## Start every run with the profile check
 
-Run this before sourcing, tailoring, filling, tracking, or outreach:
+Identify the private workspace. If `job-search-config.json` does not exist, initialize it before collecting personal data:
+
+```bash
+python3 <plugin-root>/scripts/init_job_search_workspace.py <workspace-path>
+```
+
+Then run the deterministic checker before sourcing, tailoring, filling, tracking, or outreach:
 
 ```bash
 python3 <plugin-root>/scripts/check_candidate_profile.py <workspace-path>
 ```
 
-The checker returns machine-readable JSON. If `setup_required` is `true`, read `references/setup.md` completely and capture the missing sections before doing application work. Treat exit code `2` as an incomplete setup, not a script failure. Do not bypass the check because a legacy Markdown profile exists.
+The checker returns machine-readable JSON and atomically refreshes `onboarding-status.json`. If `setup_required` is `true`, read `references/setup.md` completely and capture only the incomplete sections before doing application work. Treat exit code `2` as incomplete setup and exit code `1` as invalid local data. Never mark setup ready merely because the candidate profile says complete: verified resume facts and usable DOCX/PDF outputs must also pass.
+
+## Open the local dashboard on every run
+
+After refreshing onboarding status, launch the read-only pipeline dashboard:
+
+```bash
+python3 <plugin-root>/scripts/job_search_dashboard.py <workspace-path> --open
+```
+
+The dashboard displays onboarding progress plus application and referral state. It binds only to `127.0.0.1`, reuses an existing dashboard for the same workspace, and never edits candidate source data. Treat launch failure as non-blocking: continue the requested workflow and briefly report the error instead of retrying repeatedly.
 
 ## Choose the path
 
 - First run, missing `candidate-profile.json`, or an incomplete profile check: read `references/setup.md` completely and complete setup before applying.
 - Any tracker creation or update: read `references/tracker.md` completely.
 - Daily sourcing, application preparation, or referral work: read `references/daily-workflow.md` completely.
+- Resume intake, fact extraction, or DOCX/PDF output: read `references/resume-workflow.md` completely and use the bundled document and PDF capabilities for rendering and visual QA.
 - A request to "do a LinkedIn pull," check LinkedIn messages, find referral paths, or optimize LinkedIn copy: use the `linkedin-referral-pull` skill. It owns the networking profile, one-anchor matching, inbox state machine, and daily outreach review.
 
 If the user asks to initialize a workspace, prefer the provided script:
@@ -74,6 +81,7 @@ Use these default files when they exist:
 
 - `job-search-config.json` — paths, schema version, and workspace settings.
 - `candidate-profile.json` — canonical identity, standing answers, targets, evidence rules, approval policy, setup state, and extensions.
+- `onboarding-status.json` — generated readiness snapshot, section progress, blockers, warnings, and next action; never hand-edit it.
 - `data/resume-facts.json` — verified positions, accomplishments, bullet variants, provenance, and use approvals.
 - `resume-sources/` — untouched candidate-provided PDF, DOCX, TXT, or Markdown resume sources.
 - `job-sources/` — untouched job descriptions, screenshots, PDFs, or notes supplied by the candidate.
@@ -95,6 +103,8 @@ JSON files are the machine-readable source of truth. Markdown summaries may expl
 ## Resume evidence model
 
 Never tailor directly from memory. Read `data/resume-facts.json` and select only facts with `approved_for_use: true` and `verification_status: "verified"`. Every selected bullet must retain `source_refs` and identify its `bullet_id` and, when used, `variant_id` in the tailoring plan. A new phrasing may improve relevance or clarity, but it may not add a new metric, technology, scope, employer, title, or outcome. Put unsupported historical claims in the fact bank with `approved_for_use: false` and `verification_status: "needs_confirmation"`.
+
+Use `scripts/ingest_resume.py` to register and extract text from PDF, DOCX, TXT, or Markdown sources. Semantic structuring remains an evidence-sensitive agent step: populate the fact bank from the extracted text, preserve source locators, show material claims to the candidate, and only then promote confirmed facts to verified. Use `scripts/render_resume.py` to generate a clean DOCX and matching PDF from verified facts. Every generated resume must pass the configured page limit plus DOCX/PDF render and visual checks before it is treated as ready.
 
 ## Referral method
 

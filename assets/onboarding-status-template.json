@@ -1,0 +1,21 @@
+{
+  "$schema": "./schemas/onboarding-status.schema.json",
+  "schema_version": "1.0.0",
+  "generated_at": null,
+  "overall_status": "not_started",
+  "progress_percent": 0,
+  "ready": false,
+  "sections": {
+    "identity": {"status": "not_started", "blockers": [], "warnings": []},
+    "resume": {"status": "not_started", "blockers": [], "warnings": []},
+    "resume_outputs": {"status": "not_started", "blockers": [], "warnings": []},
+    "standing_answers": {"status": "not_started", "blockers": [], "warnings": []},
+    "job_search": {"status": "not_started", "blockers": [], "warnings": []},
+    "approval_policy": {"status": "not_started", "blockers": [], "warnings": []},
+    "referrals": {"status": "not_started", "blockers": [], "warnings": []}
+  },
+  "blockers": [],
+  "warnings": [],
+  "next_action": "Start candidate onboarding.",
+  "custom_fields": {}
+}

@@ -186,6 +186,44 @@
       box-shadow: var(--shadow);
     }
 
+    .onboarding-panel {
+      display: grid;
+      grid-template-columns: minmax(220px, .72fr) minmax(320px, 1.28fr);
+      gap: 28px;
+      margin-bottom: 20px;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .onboarding-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .onboarding-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    .onboarding-copy { margin: 0; color: var(--ink-soft); font-size: 13px; }
+    .onboarding-progress { height: 8px; overflow: hidden; margin: 12px 0 8px; border-radius: 999px; background: var(--muted-soft); }
+    .onboarding-progress > span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--accent); transition: width 180ms ease; }
+    .onboarding-panel.ready .onboarding-progress > span { background: var(--success); }
+    .onboarding-next { margin: 0; color: var(--ink-soft); font-size: 12px; overflow-wrap: anywhere; }
+    .onboarding-sections { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-content: start; }
+    .onboarding-section { padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-strong); }
+    .onboarding-section strong { display: block; margin-bottom: 3px; font-size: 11px; }
+    .onboarding-section span { color: var(--ink-soft); font-size: 10px; text-transform: capitalize; }
+    .onboarding-section.ready { border-color: color-mix(in srgb, var(--success) 34%, var(--line)); background: var(--success-soft); }
+    .onboarding-section.invalid { border-color: color-mix(in srgb, var(--warning) 45%, var(--line)); background: var(--warning-soft); }
+
     .summary-card {
       min-height: 118px;
       padding: 20px 22px;
@@ -494,6 +532,8 @@
       font-size: 11px;
     }
 
+    footer > * { min-width: 0; overflow-wrap: anywhere; }
+
     .mobile-label, .filter-short { display: none; }
 
     button:focus-visible,
@@ -523,6 +563,8 @@
       .page-heading { grid-template-columns: 1fr; align-items: start; gap: 18px; }
       .heading-copy { max-width: 520px; }
       .summary-grid { grid-template-columns: repeat(5, 132px); }
+      .onboarding-panel { grid-template-columns: 1fr; gap: 18px; }
+      .onboarding-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .summary-card { min-height: 100px; padding: 17px; }
       .summary-value { font-size: 32px; }
       .column-header { display: none; }
@@ -552,8 +594,8 @@
       .summary-card:nth-child(2n) { border-right: 0; }
       .summary-card:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
       .toolbar { grid-template-columns: 1fr auto; padding: 12px; }
-      .filters { justify-content: space-between; overflow: visible; }
-      .filter-button { min-height: 38px; padding-inline: 8px; font-size: 11px; }
+      .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden; }
+      .filter-button { width: 100%; min-height: 38px; padding-inline: 6px; font-size: 11px; }
       .filter-full { display: none; }
       .filter-short { display: inline; }
     }
@@ -608,6 +650,19 @@
         <h1 id="page-title">Pipeline</h1>
       </div>
       <p class="heading-copy">Every tracked role in one place. Open a row for evidence and role details. Your source files remain unchanged.</p>
+    </section>
+
+    <section class="onboarding-panel" id="onboarding-panel" aria-labelledby="onboarding-title">
+      <div>
+        <div class="onboarding-title-row">
+          <h2 class="onboarding-title" id="onboarding-title">Onboarding</h2>
+          <span class="status-pill warning" id="onboarding-status">Checking</span>
+        </div>
+        <p class="onboarding-copy"><span id="onboarding-progress-label">—</span> complete</p>
+        <div class="onboarding-progress" aria-hidden="true"><span id="onboarding-progress-bar"></span></div>
+        <p class="onboarding-next" id="onboarding-next">Run the profile checker to refresh readiness.</p>
+      </div>
+      <div class="onboarding-sections" id="onboarding-sections" aria-label="Onboarding sections"></div>
     </section>
 
     <section class="summary-grid" aria-label="Pipeline totals">
@@ -793,6 +848,60 @@
       document.querySelector("#stat-closed").textContent = summary.closed;
     }
 
+    function onboardingAction(value) {
+      if (!value) return "";
+      const exact = {
+        "setup.status=complete": "Finish and confirm the onboarding review.",
+        "setup.completed_at": "Record when onboarding was confirmed.",
+        "identity.legal_name": "Add your legal name.",
+        "identity.preferred_name": "Add the name you want us to use.",
+        "identity.canonical_email": "Add the email address to use for applications.",
+        "identity.location.country": "Add your current country.",
+        "resume.sources[at_least_one]": "Add or import a resume or career history.",
+        "resume.canonical_source_id": "Choose the resume that should be treated as current.",
+        "resume-facts.positions[verified_and_approved]": "Confirm at least one role from your resume.",
+        "resume-facts.bullets[verified_and_approved]": "Confirm at least one accomplishment from your resume.",
+        "resume outputs include non-empty DOCX and PDF files": "Create the editable DOCX and matching PDF resume files.",
+        "job_search.target_titles[at_least_one]": "Choose at least one target role.",
+        "job_search.work_modes[at_least_one]": "Choose your preferred work mode.",
+        "linkedin_networking_profile.setup.status=complete": "Finish the LinkedIn and referral setup.",
+        "linkedin_networking_profile.setup.user_intake_completed_at": "Tell us which background and connection signals we may use.",
+        "linkedin_networking_profile.setup.linkedin_profile.status=reviewed_or_declined": "Review your LinkedIn profile or choose to skip that step."
+      };
+      if (exact[value]) return exact[value];
+      const completedSection = value.match(/^setup\.completed_sections\[([^\]]+)\]$/);
+      if (completedSection) return `Review and confirm the ${completedSection[1].replaceAll("_", " ")} section.`;
+      if (value.includes("schema validation")) return "Repair invalid onboarding data before continuing.";
+      return value.replaceAll("_", " ").replaceAll("=", ": ");
+    }
+
+    function setOnboarding(onboarding) {
+      const panel = document.querySelector("#onboarding-panel");
+      const status = document.querySelector("#onboarding-status");
+      const progress = Number(onboarding?.progress_percent || 0);
+      const label = onboarding?.overall_status ? onboarding.overall_status.replaceAll("_", " ") : "not checked";
+      panel.classList.toggle("ready", Boolean(onboarding?.ready));
+      status.className = `status-pill ${onboarding?.ready ? "success" : onboarding?.overall_status === "invalid" ? "warning" : "accent"}`;
+      status.textContent = label;
+      document.querySelector("#onboarding-progress-label").textContent = `${progress}%`;
+      document.querySelector("#onboarding-progress-bar").style.width = `${Math.max(0, Math.min(100, progress))}%`;
+      document.querySelector("#onboarding-next").textContent = onboardingAction(onboarding?.next_action) || (onboarding?.ready ? "Profile, resume, and operating preferences are ready." : "Run the profile checker to refresh readiness.");
+      const sectionLabels = {
+        identity: "Identity",
+        resume: "Resume facts",
+        resume_outputs: "Resume files",
+        standing_answers: "Standing answers",
+        job_search: "Role strategy",
+        approval_policy: "Approvals",
+        referrals: "Networking"
+      };
+      document.querySelector("#onboarding-sections").innerHTML = Object.entries(sectionLabels).map(([key, sectionLabel]) => {
+        const section = onboarding?.sections?.[key] || { status: "not checked", blockers: [] };
+        const detail = section.status === "ready" ? "Ready" : section.blockers?.length ? `${section.blockers.length} remaining` : section.status;
+        return `<div class="onboarding-section ${escapeHtml(section.status)}"><strong>${escapeHtml(sectionLabel)}</strong><span>${escapeHtml(detail)}</span></div>`;
+      }).join("");
+    }
+
     async function loadData() {
       refreshButton.classList.add("is-loading");
       refreshButton.disabled = true;
@@ -802,6 +911,7 @@
         if (!response.ok || payload.error) throw new Error(payload.error || `Request failed: ${response.status}`);
         state.data = payload;
         setSummary(payload.summary);
+        setOnboarding(payload.onboarding);
         document.querySelector("#source-date").textContent = `Updated ${payload.tracker_last_updated || displayDate(payload.source_updated_at)}`;
         document.querySelector("#workspace-path").textContent = payload.workspace;
         const warningPanel = document.querySelector("#warnings");

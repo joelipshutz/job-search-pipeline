@@ -25,7 +25,7 @@ from urllib.parse import urlparse
 
 
 DEFAULT_PORT = 8765
-SERVER_VERSION = "1.0.0"
+SERVER_VERSION = "1.1.0"
 MAX_PORT_ATTEMPTS = 20
 
 
@@ -89,8 +89,8 @@ def canonical_stage(raw_status: str) -> dict[str, str]:
         (("interviewing",), "interviewing", "Interviewing", "interview", "success"),
         (("recruiter screen", "phone interview", "phone screen"), "recruiter_screen", "Recruiter screen", "interview", "success"),
         (("ready to submit",), "ready_to_submit", "Ready to submit", "preparing", "warning"),
+        (("ready for review", "awaiting candidate review"), "ready_for_review", "Ready for review", "preparing", "warning"),
         (("waiting", "action needed", "approved - browser"), "waiting_for_candidate", "Waiting for action", "preparing", "warning"),
-        (("ready for review", "awaiting joe review"), "ready_for_review", "Ready for review", "preparing", "warning"),
         (("materials", "draft"), "materials_drafting", "Materials drafted", "preparing", "accent"),
         (("validated",), "validated", "Validated", "preparing", "accent"),
         (("found", "unverified"), "found", "Found", "preparing", "neutral"),
@@ -351,6 +351,19 @@ def load_pipeline(workspace: Path) -> dict[str, Any]:
 
     tracker_path = workspace / str(config.get("tracker_path", "job-search-tracker.md"))
     jobs_directory = workspace / str(config.get("jobs_directory", "jobs"))
+    onboarding_status_path = workspace / str(config.get("onboarding_status_path", "onboarding-status.json"))
+    onboarding: dict[str, Any] | None = None
+    if onboarding_status_path.exists():
+        try:
+            value = json.loads(onboarding_status_path.read_text(encoding="utf-8"))
+            if isinstance(value, dict):
+                onboarding = value
+            else:
+                warnings.append("onboarding-status.json is not a JSON object.")
+        except (OSError, json.JSONDecodeError) as error:
+            warnings.append(f"Could not read onboarding-status.json: {error}")
+    else:
+        warnings.append("Onboarding status has not been generated yet. Run the profile checker.")
     roles, tracker_updated, tracker_warnings = parse_tracker(tracker_path)
     records, record_warnings = load_job_records(jobs_directory)
     warnings.extend(tracker_warnings)
@@ -380,7 +393,7 @@ def load_pipeline(workspace: Path) -> dict[str, Any]:
         "closed": sum(1 for role in roles if role["stage"]["group"] == "closed"),
     }
     newest_mtime = max(
-        [path.stat().st_mtime for path in [tracker_path, *jobs_directory.glob("*/job.json")] if path.exists()],
+        [path.stat().st_mtime for path in [tracker_path, onboarding_status_path, *jobs_directory.glob("*/job.json")] if path.exists()],
         default=time.time(),
     )
     return {
@@ -390,6 +403,7 @@ def load_pipeline(workspace: Path) -> dict[str, Any]:
         "tracker_last_updated": tracker_updated,
         "read_only": True,
         "summary": summary,
+        "onboarding": onboarding,
         "roles": roles,
         "warnings": warnings,
     }

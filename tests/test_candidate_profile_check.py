@@ -47,12 +47,68 @@ class CandidateProfileCheckTests(unittest.TestCase):
                         "allowed_for_facts": True,
                     }
                 ],
+                "canonical_source_id": "manual-career-history",
                 "fact_bank_path": "data/resume-facts.json",
+                "generated_outputs": {
+                    "docx_path": "resumes/tailored/canonical.docx",
+                    "pdf_path": "resumes/tailored/canonical.pdf",
+                    "page_count": 1,
+                    "generated_at": "2026-08-13T12:00:00-07:00",
+                },
             }
         )
         profile["job_search"]["target_titles"] = ["Product Manager"]
         profile["job_search"]["work_modes"] = ["remote"]
         profile_path.write_text(json.dumps(profile), encoding="utf-8")
+
+        (workspace / "resumes" / "tailored" / "canonical.docx").write_bytes(b"test-docx")
+        (workspace / "resumes" / "tailored" / "canonical.pdf").write_bytes(b"test-pdf")
+        fact_path = workspace / "data" / "resume-facts.json"
+        facts = json.loads(fact_path.read_text(encoding="utf-8"))
+        source_ref = {"source_id": "manual-career-history", "locator": "candidate-provided history"}
+        facts["sources"] = [
+            {
+                "source_id": "manual-career-history",
+                "path": "manual",
+                "kind": "manual",
+                "label": "Manual career history",
+                "canonical": True,
+                "sha256": None,
+                "ingestion_status": "manual",
+                "ingested_at": "2026-08-13T12:00:00-07:00",
+                "custom_fields": {},
+            }
+        ]
+        facts["positions"] = [
+            {
+                "position_id": "example-pm",
+                "organization": "Example Co",
+                "title": "Product Manager",
+                "start_date": "2020",
+                "end_date": None,
+                "location": "Remote",
+                "source_refs": [source_ref],
+                "verification_status": "verified",
+                "approved_for_use": True,
+                "custom_fields": {},
+            }
+        ]
+        facts["bullets"] = [
+            {
+                "bullet_id": "example-impact",
+                "position_id": "example-pm",
+                "canonical_text": "Built and launched a verified example product.",
+                "variants": [],
+                "metrics": [],
+                "tags": ["product"],
+                "source_refs": [source_ref],
+                "verification_status": "verified",
+                "approved_for_use": True,
+                "notes": None,
+                "custom_fields": {},
+            }
+        ]
+        fact_path.write_text(json.dumps(facts), encoding="utf-8")
         return temporary, workspace
 
     def run_checker(self, workspace):
@@ -97,6 +153,10 @@ class CandidateProfileCheckTests(unittest.TestCase):
 
         self.assertEqual(returncode, 0)
         self.assertTrue(result["complete"])
+        status = json.loads((workspace / "onboarding-status.json").read_text(encoding="utf-8"))
+        self.assertTrue(status["ready"])
+        self.assertEqual(status["progress_percent"], 100)
+        self.assertEqual(status["sections"]["resume_outputs"]["status"], "ready")
 
     def test_legacy_profile_warns_but_does_not_block(self):
         temporary, workspace = self.make_ready_base(referrals_required=False)
@@ -107,6 +167,37 @@ class CandidateProfileCheckTests(unittest.TestCase):
         self.assertEqual(returncode, 0)
         self.assertTrue(result["complete"])
         self.assertTrue(any("partially seeded" in warning for warning in result["warnings"]))
+
+    def test_unverified_fact_bank_blocks_readiness(self):
+        temporary, workspace = self.make_ready_base(referrals_required=False)
+        self.addCleanup(temporary.cleanup)
+        fact_path = workspace / "data" / "resume-facts.json"
+        facts = json.loads(fact_path.read_text(encoding="utf-8"))
+        facts["positions"] = []
+        facts["bullets"] = []
+        fact_path.write_text(json.dumps(facts), encoding="utf-8")
+
+        returncode, result = self.run_checker(workspace)
+
+        self.assertEqual(returncode, 2)
+        self.assertIn("resume-facts.positions[verified_and_approved]", result["missing"])
+        self.assertIn("resume-facts.bullets[verified_and_approved]", result["missing"])
+
+    def test_invalid_profile_schema_returns_invalid_status(self):
+        temporary, workspace = self.make_ready_base(referrals_required=False)
+        self.addCleanup(temporary.cleanup)
+        profile_path = workspace / "candidate-profile.json"
+        profile = json.loads(profile_path.read_text(encoding="utf-8"))
+        profile["resume"]["default_format"]["file_type"] = "rtf"
+        profile_path.write_text(json.dumps(profile), encoding="utf-8")
+
+        returncode, result = self.run_checker(workspace)
+
+        self.assertEqual(returncode, 1)
+        self.assertFalse(result["valid"])
+        self.assertEqual(result["overall_status"], "invalid")
+        status = json.loads((workspace / "onboarding-status.json").read_text(encoding="utf-8"))
+        self.assertEqual(status["overall_status"], "invalid")
 
 
 if __name__ == "__main__":
